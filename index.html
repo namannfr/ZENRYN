@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORBIQ — Ur essentials, in ur orbit.</title>
+  <meta name="description" content="Stop losing track of what matters. ORBIQ is coming." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: clamp(400px, 60vw, 800px);
+      height: clamp(400px, 60vw, 800px);
+      border-radius: 50%;
+      border: 1px solid rgba(240,130,15,0.06);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -5%;
+      right: 5%;
+      width: clamp(260px, 40vw, 560px);
+      height: clamp(260px, 40vw, 560px);
+      border-radius: 50%;
+      border: 1px solid rgba(240,130,15,0.1);
+      pointer-events: none;
+    }
+    .hero-inner {
+      padding-top: var(--nav-h);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+    .hero-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .hero h1 { margin-bottom: 1.25rem; }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: var(--text-dim);
+      max-width: 420px;
+      margin-bottom: 0.75rem;
+    }
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-size: clamp(0.85rem, 1.2vw, 1rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+    .hero-tagline span { color: var(--accent); }
+
+    /* orbit visual */
+    .hero-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-orbit {
+      position: relative;
+      width: 320px;
+      height: 320px;
+    }
+    .hero-orbit .orbit-ring { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .ring-1 { width: 320px; height: 320px; }
+    .ring-2 { width: 220px; height: 220px; border-color: rgba(240,130,15,0.12); }
+    .ring-3 { width: 130px; height: 130px; border-color: rgba(240,130,15,0.18); }
+    .hero-orbit .orbit-core {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 72px; height: 72px;
+      font-size: 0.65rem;
+    }
+    .hero-orbit .orbit-dot {
+      position: absolute;
+      top: 0; left: 0;
+    }
+
+    /* ── PROBLEM ── */
+    .problem { border-top: 1px solid var(--border); }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .problem-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      margin-top: 2rem;
+    }
+    .problem-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .problem-num {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      padding-top: 0.2rem;
+      min-width: 24px;
+    }
+    .problem-item p {
+      font-size: 1rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+    .problem-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+    .problem-quote em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    /* ── TEASER ── */
+    .teaser {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .teaser-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .teaser-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .teaser-orbit {
+      position: relative;
+      width: 260px;
+      height: 260px;
+    }
+    .teaser-orbit .orbit-ring { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .t-ring-1 { width: 260px; height: 260px; }
+    .t-ring-2 { width: 170px; height: 170px; border-color: rgba(240,130,15,0.14); }
+    .teaser-orbit .orbit-core {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 90px; height: 90px;
+      font-size: 0.7rem;
+      background: var(--bg-3);
+    }
+    .teaser-orbit .orbit-dot { position: absolute; top: 0; left: 0; }
+    .teaser-text h2 { margin-bottom: 1rem; }
+    .teaser-text p { max-width: 380px; margin-bottom: 2rem; }
+
+    /* ── WAITLIST STRIP ── */
+    .waitlist {
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .waitlist h2 { margin-bottom: 0.75rem; }
+    .waitlist > .container > p { max-width: 420px; margin: 0 auto 2.5rem; }
+    .waitlist-form {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .waitlist-form input {
+      flex: 1;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.85rem 1.25rem;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .waitlist-form input:focus { border-color: var(--accent); }
+    .waitlist-form input::placeholder { color: var(--text-muted); }
+    .waitlist-count {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .waitlist-count strong { color: var(--accent); }
+    .waitlist-inline-success {
+      display: none;
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+    .waitlist-inline-success.show { display: block; }
+
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-visual { order: -1; }
+      .hero-orbit, .teaser-orbit { width: 220px; height: 220px; }
+      .ring-1 { width: 220px; height: 220px; }
+      .ring-2 { width: 150px; height: 150px; }
+      .ring-3 { width: 90px; height: 90px; }
+      .problem-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .teaser-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .teaser-visual { order: -1; }
+      .waitlist-form { flex-direction: column; }
+      .waitlist-form .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">ORBI<span>Q</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="product.html">Product</a></li>
+    <li><a href="company.html">Company</a></li>
+    <li><a href="ask.html" class="nav-cta">Ask</a></li>
+  </ul>
+  <div class="nav-hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="index.html">Home</a>
+  <a href="product.html">Product</a>
+  <a href="company.html">Company</a>
+  <a href="ask.html" class="nav-cta">Ask</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow reveal">
+          <div class="hero-eyebrow-dot"></div>
+          <span class="label">Coming soon</span>
+        </div>
+        <h1 class="reveal reveal-delay-1">Tired of keeping track of your <em>essentials?</em></h1>
+        <p class="hero-sub reveal reveal-delay-2">It's a headache to find what matters. ORBIQ is here.</p>
+        <p class="hero-tagline reveal reveal-delay-3"><span>Ur essentials.</span> Ur orbit.</p>
+        <a href="ask.html" class="btn btn-primary reveal reveal-delay-4">I'm interested</a>
+      </div>
+      <div class="hero-visual reveal reveal-delay-2">
+        <div class="hero-orbit" id="hero-orbit">
+          <div class="orbit-ring ring-1"></div>
+          <div class="orbit-ring ring-2"></div>
+          <div class="orbit-ring ring-3 active-ring"></div>
+          <div class="orbit-core">ORBIQ</div>
+          <div class="orbit-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="container">
+    <div class="problem-grid">
+      <div>
+        <span class="label reveal">The problem</span>
+        <div class="divider reveal reveal-delay-1"></div>
+        <p class="problem-quote reveal reveal-delay-2">
+          You leave the house and the <em>panic</em> sets in.
+        </p>
+      </div>
+      <div class="problem-items">
+        <div class="problem-item reveal">
+          <span class="problem-num">01</span>
+          <p>Keys, wallet, bag — somewhere in the flat. You're already late.</p>
+        </div>
+        <div class="problem-item reveal reveal-delay-1">
+          <span class="problem-num">02</span>
+          <p>You retrace every step. Again. The same three rooms. Again.</p>
+        </div>
+        <div class="problem-item reveal reveal-delay-2">
+          <span class="problem-num">03</span>
+          <p>It's not a big deal. Until it is, every single morning.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEASER -->
+<section class="teaser">
+  <div class="container">
+    <div class="teaser-inner">
+      <div class="teaser-visual reveal">
+        <div class="teaser-orbit" id="teaser-orbit">
+          <div class="orbit-ring t-ring-1"></div>
+          <div class="orbit-ring t-ring-2 active-ring"></div>
+          <div class="orbit-core">ORBIQ</div>
+          <div class="orbit-dot"></div>
+        </div>
+      </div>
+      <div class="teaser-text">
+        <span class="label reveal">Introducing ORBIQ</span>
+        <div class="divider reveal reveal-delay-1"></div>
+        <h2 class="reveal reveal-delay-1">Your things, always within reach.</h2>
+        <p class="reveal reveal-delay-2">We built something small. Something that changes the part of your day you didn't know you were wasting.</p>
+        <a href="product.html" class="btn btn-ghost reveal reveal-delay-3">See ORBIQ →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="waitlist">
+  <div class="container">
+    <span class="label reveal">Join the orbit</span>
+    <div class="divider reveal reveal-delay-1" style="margin: 1.5rem auto;"></div>
+    <h2 class="reveal reveal-delay-1">Be the first to know.</h2>
+    <p class="reveal reveal-delay-2">We're not ready to say everything yet. Drop your email and you'll hear it first.</p>
+    <form class="waitlist-form reveal reveal-delay-3" id="waitlist-form">
+      <input type="email" name="email" placeholder="your@email.com" required />
+      <button type="submit" class="btn btn-primary">Notify me</button>
+    </form>
+    <p class="waitlist-inline-success" id="waitlist-success">You're in the orbit. ✦</p>
+    <p class="waitlist-count reveal reveal-delay-4"><strong>—</strong> people already waiting</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="index.html" class="footer-logo">ORBI<span>Q</span></a>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="product.html">Product</a></li>
+        <li><a href="company.html">Company</a></li>
+        <li><a href="ask.html">Ask</a></li>
+      </ul>
+      <p class="footer-copy">© 2025 Zenryn Technologies Pvt Ltd. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+  // Hero orbit
+  (function() {
+    const wrap = document.getElementById('hero-orbit');
+    if (!wrap) return;
+    const dot = wrap.querySelector('.orbit-dot');
+    const ring = wrap.querySelector('.ring-3');
+    const r = ring.offsetWidth / 2;
+    let angle = 0;
+    (function tick() {
+      angle += 0.007;
+      const cx = wrap.offsetWidth / 2, cy = wrap.offsetHeight / 2;
+      dot.style.left = (cx + r * Math.cos(angle) - 4) + 'px';
+      dot.style.top  = (cy + r * Math.sin(angle) - 4) + 'px';
+      requestAnimationFrame(tick);
+    })();
+  })();
+
+  // Teaser orbit
+  (function() {
+    const wrap = document.getElementById('teaser-orbit');
+    if (!wrap) return;
+    const dot = wrap.querySelector('.orbit-dot');
+    const ring = wrap.querySelector('.t-ring-2');
+    const r = ring.offsetWidth / 2;
+    let angle = Math.PI;
+    (function tick() {
+      angle += 0.009;
+      const cx = wrap.offsetWidth / 2, cy = wrap.offsetHeight / 2;
+      dot.style.left = (cx + r * Math.cos(angle) - 4) + 'px';
+      dot.style.top  = (cy + r * Math.sin(angle) - 4) + 'px';
+      requestAnimationFrame(tick);
+    })();
+  })();
+
+  // Waitlist form
+  document.getElementById('waitlist-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = '…';
+    btn.disabled = true;
+    // ⚠️ NEEDS WIRING — see main.js comment
+    console.log('Waitlist email:', new FormData(e.target).get('email'));
+    await new Promise(r => setTimeout(r, 500));
+    e.target.style.display = 'none';
+    document.getElementById('waitlist-success').classList.add('show');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORBIQ — Company</title>
+  <meta name="description" content="Two students. One idea worth solving. Meet the team behind ORBIQ." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── COMPANY HERO ── */
+    .company-hero { padding-bottom: 0; }
+    .company-hero-inner {
+      padding-top: var(--nav-h);
+      max-width: 680px;
+    }
+    .company-hero h1 { margin-bottom: 1.25rem; }
+    .company-hero h1 em { font-style: normal; color: var(--accent); }
+    .company-hero p { font-size: clamp(1rem, 1.6vw, 1.15rem); max-width: 520px; }
+
+    /* ── TEAM ── */
+    .team { border-top: 1px solid var(--border); }
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .team-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .team-card:hover {
+      border-color: rgba(240,130,15,0.3);
+      transform: translateY(-3px);
+    }
+    .team-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .team-avatar::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1px solid rgba(240,130,15,0.15);
+    }
+    .team-role {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .team-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .team-card p { font-size: 0.9rem; line-height: 1.65; }
+
+    /* ── ORIGIN ── */
+    .origin {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .origin-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .origin-label h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .origin-text p {
+      font-size: clamp(1rem, 1.5vw, 1.1rem);
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+    }
+    .origin-text p:last-child { margin-bottom: 0; }
+
+    /* ── ZENRYN LINE ── */
+    .zenryn-line {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+    }
+    .zenryn-line p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ── REACH OUT ── */
+    .reach-out { text-align: center; }
+    .reach-out h2 { margin-bottom: 0.75rem; }
+    .reach-out p { max-width: 360px; margin: 0 auto 2.5rem; }
+
+    @media (max-width: 768px) {
+      .team-grid { grid-template-columns: 1fr; }
+      .origin-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">ORBI<span>Q</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="product.html">Product</a></li>
+    <li><a href="company.html">Company</a></li>
+    <li><a href="ask.html" class="nav-cta">Ask</a></li>
+  </ul>
+  <div class="nav-hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="index.html">Home</a>
+  <a href="product.html">Product</a>
+  <a href="company.html">Company</a>
+  <a href="ask.html" class="nav-cta">Ask</a>
+</div>
+
+<!-- COMPANY HERO -->
+<section class="company-hero page-top">
+  <div class="container">
+    <div class="company-hero-inner">
+      <span class="label reveal">The team</span>
+      <div class="divider reveal reveal-delay-1"></div>
+      <h1 class="reveal reveal-delay-1">Built by people who kept <em>losing their keys</em> too.</h1>
+      <p class="reveal reveal-delay-2">We're two students who got tired of the same small frustration. So we decided to do something about it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="container">
+    <span class="label reveal">Who we are</span>
+    <div class="team-grid">
+
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar">NS</div>
+        <div class="team-role">Founder &amp; CEO</div>
+        <h3>Naman Saxena</h3>
+        <p>Naman is a student who's spent more time than he'd like to admit retracing steps around his flat. That frustration turned into a question — and the question turned into ORBIQ. He leads product direction and strategy, and is hands-on across everything from the first sketch to the last detail.</p>
+      </div>
+
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-avatar">AS</div>
+        <div class="team-role">Co-founder &amp; COO</div>
+        <h3>Ayush Singh</h3>
+        <p>Ayush is the person who makes sure things actually happen. He handles the operational side of building ORBIQ — keeping the moving parts moving, the timelines honest, and the team grounded. Where Naman asks "what should this be," Ayush asks "how do we actually ship it."</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ORIGIN -->
+<section class="origin">
+  <div class="container">
+    <div class="origin-inner">
+      <div class="origin-label">
+        <span class="label reveal">Why we started</span>
+        <div class="divider reveal reveal-delay-1"></div>
+        <h2 class="reveal reveal-delay-1">Two students. One idea worth solving.</h2>
+      </div>
+      <div class="origin-text">
+        <p class="reveal reveal-delay-1">It started with a conversation about how much time we both wasted on something that felt embarrassingly small. Not a big life problem — just a daily, low-grade annoyance that nobody had really fixed in a way that felt right.</p>
+        <p class="reveal reveal-delay-2">We didn't want to build something complicated. We wanted to build something that quietly worked — that fit into your life without demanding attention. Something you'd forget about until the moment you needed it.</p>
+        <p class="reveal reveal-delay-3">That's ORBIQ. We're still building it. But we think it's worth it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZENRYN LINE -->
+<div class="zenryn-line">
+  <div class="container">
+    <p>ORBIQ is built by Zenryn Technologies Pvt Ltd.</p>
+  </div>
+</div>
+
+<!-- REACH OUT -->
+<section class="reach-out">
+  <div class="container">
+    <span class="label reveal">Say hello</span>
+    <div class="divider reveal reveal-delay-1" style="margin: 1.5rem auto;"></div>
+    <h2 class="reveal reveal-delay-1">Want to reach us directly?</h2>
+    <p class="reveal reveal-delay-2">We read everything. Ask a question, share a thought, or just say you're interested.</p>
+    <a href="ask.html" class="btn btn-primary reveal reveal-delay-3">Get in touch</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="index.html" class="footer-logo">ORBI<span>Q</span></a>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="product.html">Product</a></li>
+        <li><a href="company.html">Company</a></li>
+        <li><a href="ask.html">Ask</a></li>
+      </ul>
+      <p class="footer-copy">© 2025 Zenryn Technologies Pvt Ltd. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

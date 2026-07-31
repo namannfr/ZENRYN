@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORBIQ — Product</title>
+  <meta name="description" content="Know. Without looking. Without worrying. ORBIQ." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── PRODUCT HERO ── */
+    .product-hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse 60% 50% at 60% 50%, rgba(240,130,15,0.04) 0%, transparent 70%);
+    }
+    .product-hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      padding-top: var(--nav-h);
+      width: 100%;
+    }
+    .product-hero h1 { margin-bottom: 1.5rem; }
+    .product-hero h1 em { font-style: normal; color: var(--accent); }
+    .product-hero p { max-width: 380px; margin-bottom: 2.5rem; }
+
+    /* large orbit visual */
+    .product-orbit-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-orbit {
+      position: relative;
+      width: 380px;
+      height: 380px;
+    }
+    .product-orbit .orbit-ring {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+    }
+    .p-ring-1 { width: 380px; height: 380px; }
+    .p-ring-2 { width: 270px; height: 270px; border-color: rgba(240,130,15,0.12); }
+    .p-ring-3 { width: 160px; height: 160px; border-color: rgba(240,130,15,0.2); }
+    .product-orbit .orbit-core {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 88px; height: 88px;
+      font-size: 0.65rem;
+    }
+    .product-orbit .orbit-dot { position: absolute; top: 0; left: 0; }
+    .orbit-dot-2 {
+      width: 5px !important;
+      height: 5px !important;
+      background: rgba(240,130,15,0.5) !important;
+      box-shadow: 0 0 6px rgba(240,130,15,0.4) !important;
+    }
+
+    /* ── STATEMENTS ── */
+    .statements { border-top: 1px solid var(--border); }
+    .statements-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 4rem;
+    }
+    .statement-item {
+      background: var(--bg);
+      padding: 2.5rem 2rem;
+      transition: background 0.3s;
+    }
+    .statement-item:hover { background: var(--bg-2); }
+    .statement-num {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+    .statement-item h3 {
+      font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+    .statement-item p { font-size: 0.9rem; }
+
+    /* ── LIFE FIT ── */
+    .life-fit {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .life-fit-header { text-align: center; margin-bottom: 4rem; }
+    .life-fit-header h2 { margin-bottom: 0.75rem; }
+    .life-fit-header p { max-width: 400px; margin: 0 auto; }
+    .life-items {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .life-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .life-icon {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .life-icon-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(240,130,15,0.2);
+    }
+    .life-icon-inner {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+    .life-item span {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ── PRODUCT CTA ── */
+    .product-cta { text-align: center; }
+    .product-cta h2 { margin-bottom: 0.75rem; }
+    .product-cta p { max-width: 380px; margin: 0 auto 2.5rem; }
+
+    @media (max-width: 768px) {
+      .product-hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .product-orbit-wrap { order: -1; }
+      .product-orbit { width: 240px; height: 240px; }
+      .p-ring-1 { width: 240px; height: 240px; }
+      .p-ring-2 { width: 165px; height: 165px; }
+      .p-ring-3 { width: 100px; height: 100px; }
+      .statements-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">ORBI<span>Q</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="product.html">Product</a></li>
+    <li><a href="company.html">Company</a></li>
+    <li><a href="ask.html" class="nav-cta">Ask</a></li>
+  </ul>
+  <div class="nav-hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="index.html">Home</a>
+  <a href="product.html">Product</a>
+  <a href="company.html">Company</a>
+  <a href="ask.html" class="nav-cta">Ask</a>
+</div>
+
+<!-- PRODUCT HERO -->
+<section class="product-hero">
+  <div class="container">
+    <div class="product-hero-inner">
+      <div>
+        <span class="label reveal">ORBIQ</span>
+        <div class="divider reveal reveal-delay-1"></div>
+        <h1 class="reveal reveal-delay-1">Know. Without looking. Without <em>worrying.</em></h1>
+        <p class="reveal reveal-delay-2">Something small. Something that fits into your life without asking anything of it.</p>
+        <a href="ask.html" class="btn btn-primary reveal reveal-delay-3">Show your interest</a>
+      </div>
+      <div class="product-orbit-wrap reveal reveal-delay-2">
+        <div class="product-orbit" id="product-orbit">
+          <div class="orbit-ring p-ring-1"></div>
+          <div class="orbit-ring p-ring-2"></div>
+          <div class="orbit-ring p-ring-3"></div>
+          <div class="orbit-core">ORBIQ</div>
+          <div class="orbit-dot" id="pdot-1"></div>
+          <div class="orbit-dot orbit-dot-2" id="pdot-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENTS -->
+<section class="statements">
+  <div class="container">
+    <span class="label reveal">The feeling</span>
+    <div class="statements-grid">
+      <div class="statement-item reveal">
+        <div class="statement-num">01</div>
+        <h3>Leave without the panic.</h3>
+        <p>That moment of dread at the door? Gone.</p>
+      </div>
+      <div class="statement-item reveal reveal-delay-1">
+        <div class="statement-num">02</div>
+        <h3>Find it before you look.</h3>
+        <p>Your things stay close. You stay calm.</p>
+      </div>
+      <div class="statement-item reveal reveal-delay-2">
+        <div class="statement-num">03</div>
+        <h3>Small enough to forget it's there.</h3>
+        <p>Until you need it. Then it's exactly where it should be.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIFE FIT -->
+<section class="life-fit">
+  <div class="container">
+    <div class="life-fit-header">
+      <span class="label reveal">Fits your life</span>
+      <div class="divider reveal reveal-delay-1" style="margin: 1.5rem auto;"></div>
+      <h2 class="reveal reveal-delay-1">Goes where you go.</h2>
+      <p class="reveal reveal-delay-2">The things you carry every day. ORBIQ keeps them in your orbit.</p>
+    </div>
+    <div class="life-items">
+      <div class="life-item reveal">
+        <div class="life-icon">
+          <div class="life-icon-ring"></div>
+          <div class="life-icon-inner">🔑</div>
+        </div>
+        <span>Keys</span>
+      </div>
+      <div class="life-item reveal reveal-delay-1">
+        <div class="life-icon">
+          <div class="life-icon-ring"></div>
+          <div class="life-icon-inner">👜</div>
+        </div>
+        <span>Bag</span>
+      </div>
+      <div class="life-item reveal reveal-delay-2">
+        <div class="life-icon">
+          <div class="life-icon-ring"></div>
+          <div class="life-icon-inner">💳</div>
+        </div>
+        <span>Wallet</span>
+      </div>
+      <div class="life-item reveal reveal-delay-3">
+        <div class="life-icon">
+          <div class="life-icon-ring"></div>
+          <div class="life-icon-inner">📦</div>
+        </div>
+        <span>Anything</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="product-cta">
+  <div class="container">
+    <span class="label reveal">Interested?</span>
+    <div class="divider reveal reveal-delay-1" style="margin: 1.5rem auto;"></div>
+    <h2 class="reveal reveal-delay-1">Ask us anything.</h2>
+    <p class="reveal reveal-delay-2">Curious about ORBIQ? We're listening. Tell us what you want to know — or just say you're in.</p>
+    <a href="ask.html" class="btn btn-primary reveal reveal-delay-3">Ask us anything</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="index.html" class="footer-logo">ORBI<span>Q</span></a>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="product.html">Product</a></li>
+        <li><a href="company.html">Company</a></li>
+        <li><a href="ask.html">Ask</a></li>
+      </ul>
+      <p class="footer-copy">© 2025 Zenryn Technologies Pvt Ltd. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+  // Two dots orbiting at different radii/speeds
+  (function() {
+    const wrap = document.getElementById('product-orbit');
+    if (!wrap) return;
+    const dot1 = document.getElementById('pdot-1');
+    const dot2 = document.getElementById('pdot-2');
+    const ring3 = wrap.querySelector('.p-ring-3');
+    const ring2 = wrap.querySelector('.p-ring-2');
+    const r1 = ring3.offsetWidth / 2;
+    const r2 = ring2.offsetWidth / 2;
+    let a1 = 0, a2 = Math.PI * 0.7;
+    (function tick() {
+      a1 += 0.008;
+      a2 -= 0.005;
+      const cx = wrap.offsetWidth / 2, cy = wrap.offsetHeight / 2;
+      dot1.style.left = (cx + r1 * Math.cos(a1) - 4) + 'px';
+      dot1.style.top  = (cy + r1 * Math.sin(a1) - 4) + 'px';
+      dot2.style.left = (cx + r2 * Math.cos(a2) - 2.5) + 'px';
+      dot2.style.top  = (cy + r2 * Math.sin(a2) - 2.5) + 'px';
+      requestAnimationFrame(tick);
+    })();
+  })();
+</script>
+</body>
+</html>
